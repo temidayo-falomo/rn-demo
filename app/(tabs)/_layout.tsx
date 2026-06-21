@@ -15,10 +15,6 @@ export default function TabLayout() {
       <Tabs.Screen name="new" options={{ title: "New" }} />
       <Tabs.Screen name="inbox" options={{ title: "Inbox" }} />
       <Tabs.Screen name="stats" options={{ title: "Stats" }} />
-      <Tabs.Screen
-        name="auth"
-        options={{ title: "Account", href: null }}
-      />
     </Tabs>
   );
 }

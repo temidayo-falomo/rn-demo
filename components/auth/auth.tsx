@@ -1,5 +1,4 @@
-import { supabase } from "@/lib/supabase";
-import { Colors, Radius, Spacing } from "@/constants/theme";
+import { router } from "expo-router";
 import { useState } from "react";
 import {
   ActivityIndicator,
@@ -11,6 +10,8 @@ import {
   View,
 } from "react-native";
 
+import { Colors, Radius, Spacing } from "@/constants/theme";
+import { supabase } from "@/lib/supabase";
 export function AuthForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -28,7 +29,11 @@ export function AuthForm() {
       email: trimmedEmail,
       password,
     });
-    if (error) Alert.alert("Sign in failed", error.message);
+    if (error) {
+      Alert.alert("Sign in failed", error.message);
+    } else {
+      router.replace("/(tabs)/feed");
+    }
     setLoading(false);
   }
 
@@ -52,7 +57,7 @@ export function AuthForm() {
     if (error) {
       Alert.alert("Sign up failed", error.message);
     } else if (data.session) {
-      Alert.alert("Welcome!", "Your account is ready.");
+      router.replace("/(tabs)/feed");
     } else {
       Alert.alert(
         "Check your email",

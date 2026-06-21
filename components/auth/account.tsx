@@ -1,5 +1,4 @@
-import { supabase } from "@/lib/supabase";
-import { Colors, Radius, Spacing } from "@/constants/theme";
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -10,6 +9,9 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+
+import { Colors, Radius, Spacing } from "@/constants/theme";
+import { supabase } from "@/lib/supabase";
 
 type AccountProps = {
   userId: string;
@@ -73,12 +75,17 @@ export function Account({ userId, email }: AccountProps) {
       );
     } finally {
       setSaving(false);
+      router.push("/feed")
     }
   }
 
   async function signOut() {
     const { error } = await supabase.auth.signOut();
-    if (error) Alert.alert("Sign out failed", error.message);
+    if (error) {
+      Alert.alert("Sign out failed", error.message);
+    } else {
+      router.replace("/auth");
+    }
   }
 
   if (loading) {
