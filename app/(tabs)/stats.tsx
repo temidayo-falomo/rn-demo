@@ -1,3 +1,4 @@
+import { useRouter } from "expo-router";
 import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -55,6 +56,8 @@ const RECENT_ACTIVITY = [
 ];
 
 export default function StatsScreen() {
+  const router = useRouter();
+
   return (
     <SafeAreaView style={styles.safeArea} edges={["top"]}>
       <ScrollView
@@ -68,6 +71,7 @@ export default function StatsScreen() {
           initials="MA"
           memberSince="feb '25"
           rating="4.95"
+          onSettingsPress={() => router.push("/auth")}
         />
 
         <HeroMetric
