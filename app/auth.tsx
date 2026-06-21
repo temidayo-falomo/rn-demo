@@ -52,9 +52,10 @@ const styles = StyleSheet.create({
   },
   content: {
     flexGrow: 1,
-    justifyContent: "center",
     paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.xl,
+    paddingTop: Spacing.sm,
+    paddingBottom: Spacing.xl,
+    gap: Spacing.md,
   },
   loader: {
     paddingVertical: Spacing.xl,
