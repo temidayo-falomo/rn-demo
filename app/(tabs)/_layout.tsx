@@ -5,7 +5,7 @@ import { TerraTabBar } from "@/components/ui/terra-tab-bar";
 export default function TabLayout() {
   return (
     <Tabs
-      initialRouteName="stats"
+      initialRouteName="feed"
       tabBar={(props) => <TerraTabBar {...props} />}
       screenOptions={{
         headerShown: false,

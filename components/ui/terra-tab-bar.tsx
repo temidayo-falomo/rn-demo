@@ -13,7 +13,6 @@ const TABS = [
 
 export function TerraTabBar({ state, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
-  console.log(state, "state");
 
   return (
     <View
