@@ -121,7 +121,7 @@ export function AuthForm() {
         onPress={signUpWithEmail}
         disabled={loading}
       >
-        <Text style={styles.buttonTextSecondary}>Create account</Text>
+        <Text style={styles.buttonTextSecondary}>Create new account</Text>
       </TouchableOpacity>
     </View>
   );
