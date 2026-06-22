@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { ScrollView, StyleSheet } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { ActivityList } from "@/components/stats/activity-list";
@@ -8,6 +8,7 @@ import { MonthChart } from "@/components/stats/month-chart";
 import { ProfileHeader } from "@/components/stats/profile-header";
 import { StatCards } from "@/components/stats/stat-cards";
 import { Colors, Spacing } from "@/constants/theme";
+import { useProfile } from "@/hooks/use-profile";
 
 const MONTHLY_DATA = [
   { label: "Nov", value: 0.3 },
@@ -57,6 +58,7 @@ const RECENT_ACTIVITY = [
 
 export default function StatsScreen() {
   const router = useRouter();
+  const { address, displayName, initials, memberSince, loading } = useProfile();
 
   return (
     <SafeAreaView style={styles.safeArea} edges={["top"]}>
@@ -65,14 +67,17 @@ export default function StatsScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <ProfileHeader
-          address="300 W Liberty · Apt 3B"
-          name="Mia Andersen"
-          initials="MA"
-          memberSince="feb '25"
-          rating="4.95"
-          onSettingsPress={() => router.push("/auth")}
-        />
+        {loading ? (
+          <ActivityIndicator color={Colors.green} style={styles.headerLoader} />
+        ) : (
+          <ProfileHeader
+            address={address}
+            name={displayName}
+            initials={initials}
+            memberSince={memberSince}
+            onSettingsPress={() => router.push("/auth")}
+          />
+        )}
 
         <HeroMetric
           label="DIVERTED FROM LANDFILL"
@@ -104,5 +109,9 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.sm,
     paddingBottom: Spacing.xl,
     gap: Spacing.lg,
+  },
+  headerLoader: {
+    alignSelf: "flex-start",
+    paddingVertical: Spacing.sm,
   },
 });

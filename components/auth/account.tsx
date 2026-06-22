@@ -12,27 +12,13 @@ import {
 } from "react-native";
 
 import { Colors, Fonts, Radius, Spacing } from "@/constants/theme";
+import { getInitials } from "@/lib/profile";
 import { supabase } from "@/lib/supabase";
 
 type AccountProps = {
   userId: string;
   email?: string;
 };
-
-function getInitials(username: string, email?: string) {
-  const trimmed = username.trim();
-  if (trimmed.length >= 2) {
-    return trimmed.slice(0, 2).toUpperCase();
-  }
-  if (trimmed.length === 1) {
-    return trimmed.toUpperCase();
-  }
-  const local = email?.split("@")[0] ?? "";
-  if (local.length >= 2) {
-    return local.slice(0, 2).toUpperCase();
-  }
-  return "??";
-}
 
 export function Account({ userId, email }: AccountProps) {
   const [loading, setLoading] = useState(true);
@@ -105,8 +91,6 @@ export function Account({ userId, email }: AccountProps) {
     const { error } = await supabase.auth.signOut();
     if (error) {
       Alert.alert("Sign out failed", error.message);
-    } else {
-      router.replace("/auth");
     }
   }
 

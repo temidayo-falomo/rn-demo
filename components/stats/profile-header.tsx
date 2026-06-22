@@ -7,7 +7,7 @@ type ProfileHeaderProps = {
   name: string;
   initials: string;
   memberSince: string;
-  rating: string;
+  rating?: string;
   onSettingsPress?: () => void;
 };
 
@@ -37,7 +37,11 @@ export function ProfileHeader({
         <View style={styles.profileInfo}>
           <Text style={styles.name}>{name}</Text>
           <Text style={styles.meta}>
-            member since {memberSince} · {rating}★
+            {memberSince
+              ? `member since ${memberSince}${rating ? ` · ${rating}★` : ""}`
+              : rating
+                ? `${rating}★`
+                : ""}
           </Text>
         </View>
       </View>

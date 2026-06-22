@@ -1,5 +1,6 @@
+import { useRouter } from "expo-router";
 import { useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { AnnouncementBanner } from "@/components/feed/announcement-banner";
@@ -9,6 +10,7 @@ import { ListControls } from "@/components/feed/list-controls";
 import { ListingRow, ListingItem } from "@/components/feed/listing-item";
 import { SearchBar } from "@/components/feed/search-bar";
 import { Colors, Spacing } from "@/constants/theme";
+import { useProfile } from "@/hooks/use-profile";
 
 const FILTERS = [
   { id: "all", label: "All", count: 47 },
@@ -85,6 +87,8 @@ const LISTINGS: ListingItem[] = [
 ];
 
 export default function FeedScreen() {
+  const router = useRouter();
+  const { address, initials, loading } = useProfile();
   const [activeFilter, setActiveFilter] = useState("all");
 
   return (
@@ -95,7 +99,15 @@ export default function FeedScreen() {
         showsVerticalScrollIndicator={false}
         stickyHeaderIndices={[1]}
       >
-        <FeedHeader address="300 W Liberty · Apt 3B" initials="MA" />
+        {loading ? (
+          <ActivityIndicator color={Colors.green} style={styles.headerLoader} />
+        ) : (
+          <FeedHeader
+            address={address}
+            initials={initials}
+            onAvatarPress={() => router.push("/auth")}
+          />
+        )}
 
         <View style={styles.stickySection}>
           <SearchBar placeholder="Search 47 listings" />
@@ -144,5 +156,9 @@ const styles = StyleSheet.create({
   },
   list: {
     gap: Spacing.xs,
+  },
+  headerLoader: {
+    alignSelf: "flex-start",
+    paddingVertical: Spacing.sm,
   },
 });
